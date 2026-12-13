@@ -5,7 +5,9 @@ import {
   Eye,
   GraduationCap,
   Keyboard,
+  Maximize2,
   SlidersHorizontal,
+  ZoomIn,
 } from 'lucide-react';
 import { TOOLBAR_ITEMS, ToolbarItemDoc } from '../data/googleDocsContent';
 
@@ -33,10 +35,19 @@ export function ToolbarExplorer({
 }: ToolbarExplorerProps) {
   const [selectedId, setSelectedId] = useState<string>('tb-bold');
   const [filter, setFilter] = useState<FilterCategory>('essentials');
+  const [isZoomed, setIsZoomed] = useState<boolean>(true);
   const [imgError, setImgError] = useState(false);
 
   const selectedTool =
     TOOLBAR_ITEMS.find((t) => t.id === selectedId) ?? TOOLBAR_ITEMS[0];
+
+  const toolCenterX =
+    parseFloat(selectedTool.box.left) + parseFloat(selectedTool.box.width) / 2;
+  const toolbarScale = 1.2;
+  const clampedToolbarOriginX = Math.max(
+    0,
+    Math.min(100, (toolCenterX - 50 / toolbarScale) / (1 - 1 / toolbarScale))
+  );
 
   const visibleItems =
     filter === 'essentials'
@@ -115,7 +126,7 @@ export function ToolbarExplorer({
             La barre d’outils bouton par bouton
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Clique sur une icône dans la capture ci-dessous pour découvrir son effet en direct.
+            Clique sur une icône pour zoomer doucement dessus et observer son effet en direct.
           </p>
         </div>
 
@@ -124,52 +135,89 @@ export function ToolbarExplorer({
         </span>
       </div>
 
-      {/* Interactive Real Toolbar Screenshot */}
+      {/* Interactive Real Toolbar Screenshot with Zoom */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>Barre d’outils réelle — clique sur un bouton</span>
-          <span className="font-semibold text-[#1A73E8] dark:text-blue-400">
-            Sélectionné : {selectedTool.name}
+          <span>
+            Sélectionné : <strong className="text-[#1A73E8] dark:text-blue-400">{selectedTool.name}</strong>
           </span>
+          <div
+            role="group"
+            aria-label="Zoom sur la barre d'outils"
+            className="inline-flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg"
+          >
+            <button
+              type="button"
+              onClick={() => setIsZoomed(true)}
+              className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                isZoomed
+                  ? 'bg-white dark:bg-slate-900 text-[#1A73E8] dark:text-blue-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <ZoomIn className="w-3 h-3" />
+              <span>Zoom bouton</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsZoomed(false)}
+              className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                !isZoomed
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Maximize2 className="w-3 h-3" />
+              <span>Toute la barre</span>
+            </button>
+          </div>
         </div>
 
         <div className="overflow-x-auto pb-1">
           <div className="relative min-w-[960px] w-full aspect-[1917/67] bg-white rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            {!imgError ? (
-              <img
-                src="./assets/aistudio/image_c05123b1.png"
-                alt="Capture en gros plan de la barre d'outils Google Docs"
-                className="w-full h-full object-fill select-none"
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs text-slate-500">
-                Barre d’outils Google Docs
-              </div>
-            )}
-
-            {TOOLBAR_ITEMS.map((item) => {
-              const active = item.id === selectedTool.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelect(item.id)}
-                  title={item.name}
-                  aria-label={item.name}
-                  style={{
-                    left: item.box.left,
-                    width: item.box.width,
-                  }}
-                  className={`absolute top-[14%] bottom-[14%] rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A73E8] ${
-                    active
-                      ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/20 z-20'
-                      : 'hover:bg-[#1A73E8]/10 hover:ring-1 hover:ring-[#1A73E8]/60 z-10'
-                  }`}
+            <div
+              className="relative w-full h-full transition-transform duration-300 ease-out will-change-transform"
+              style={{
+                transformOrigin: `${clampedToolbarOriginX}% 50%`,
+                transform: isZoomed ? `scale(${toolbarScale})` : 'scale(1)',
+              }}
+            >
+              {!imgError ? (
+                <img
+                  src="./assets/aistudio/image_c05123b1.png"
+                  alt="Capture en gros plan de la barre d'outils Google Docs"
+                  className="w-full h-full object-fill select-none"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
                 />
-              );
-            })}
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs text-slate-500">
+                  Barre d’outils Google Docs
+                </div>
+              )}
+
+              {TOOLBAR_ITEMS.map((item) => {
+                const active = item.id === selectedTool.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelect(item.id)}
+                    title={item.name}
+                    aria-label={item.name}
+                    style={{
+                      left: item.box.left,
+                      width: item.box.width,
+                    }}
+                    className={`absolute top-[14%] bottom-[14%] rounded-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A73E8] ${
+                      active
+                        ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/20 scale-110 shadow-sm z-20'
+                        : 'hover:bg-[#1A73E8]/10 hover:ring-1 hover:ring-[#1A73E8]/60 z-10'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -208,7 +256,7 @@ export function ToolbarExplorer({
               {CATEGORY_LABELS.find((c) => c.id === filter)?.label} ({visibleItems.length})
             </h3>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Clique pour tester
+              Clique pour zoomer
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -249,7 +297,7 @@ export function ToolbarExplorer({
           </div>
         </div>
 
-        {/* Right: Explanation + Live Effect Preview */}
+        {/* Right: Magnified Lens + Explanation + Live Effect Preview */}
         <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-0.5">
@@ -275,7 +323,6 @@ export function ToolbarExplorer({
             {selectedTool.explanation}
           </p>
 
-          {/* Live Visual Preview Box (Paper remains crisp white like Google Docs) */}
           <div className="bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
               <Eye className="w-4 h-4 text-[#1A73E8] dark:text-blue-400" />

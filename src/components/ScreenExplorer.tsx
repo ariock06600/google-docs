@@ -6,7 +6,9 @@ import {
   GraduationCap,
   Keyboard,
   Lightbulb,
+  Maximize2,
   MousePointerClick,
+  ZoomIn,
 } from 'lucide-react';
 import { SCREEN_ZONES, ScreenZone } from '../data/googleDocsContent';
 
@@ -16,17 +18,49 @@ interface ScreenExplorerProps {
   onGoToMenus: () => void;
 }
 
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function getZoneZoomParams(zone: ScreenZone) {
+  const left = parseFloat(zone.box.left);
+  const top = parseFloat(zone.box.top);
+  const width = parseFloat(zone.box.width);
+  const height = parseFloat(zone.box.height);
+
+  const cx = left + width / 2;
+  const cy = top + height / 2;
+
+  // Gentle zoom so the surrounding context and other numbered zones remain visible
+  let scale = 1.22;
+  if (width > 50) scale = 1.12;
+  if (height > 50) scale = 1.1;
+
+  // Clamp transform-origin to [0%, 100%] so edges never clip past the frame
+  const ox = scale > 1 ? clamp((cx - 50 / scale) / (1 - 1 / scale), 0, 100) : 50;
+  const oy = scale > 1 ? clamp((cy - 50 / scale) / (1 - 1 / scale), 0, 100) : 50;
+
+  return { ox, oy, scale };
+}
+
 export function ScreenExplorer({
   completedZones,
   onToggleComplete,
   onGoToMenus,
 }: ScreenExplorerProps) {
   const [selectedId, setSelectedId] = useState<string>(SCREEN_ZONES[0].id);
+  const [isZoomed, setIsZoomed] = useState<boolean>(true);
   const [imgError, setImgError] = useState(false);
 
   const selectedIndex = SCREEN_ZONES.findIndex((z) => z.id === selectedId);
   const activeZone: ScreenZone = SCREEN_ZONES[selectedIndex] ?? SCREEN_ZONES[0];
   const isDone = completedZones.includes(activeZone.id);
+
+  const { ox, oy, scale } = getZoneZoomParams(activeZone);
+
+  const handleSelectZone = (id: string) => {
+    setSelectedId(id);
+  };
 
   const handlePrev = () => {
     const prevIdx = (selectedIndex - 1 + SCREEN_ZONES.length) % SCREEN_ZONES.length;
@@ -52,7 +86,7 @@ export function ScreenExplorer({
             Les 8 zones clés de l’écran Google Docs
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Clique sur un numéro sur l’image pour voir à quoi sert chaque zone.
+            Clique sur un numéro pour zoomer doucement sur cette partie de l’écran et lire son explication.
           </p>
         </div>
 
@@ -75,7 +109,7 @@ export function ScreenExplorer({
               key={zone.id}
               role="tab"
               aria-selected={active}
-              onClick={() => setSelectedId(zone.id)}
+              onClick={() => handleSelectZone(zone.id)}
               className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs md:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A73E8] ${
                 active
                   ? 'bg-[#1A73E8] text-white'
@@ -101,61 +135,113 @@ export function ScreenExplorer({
 
       {/* Two-Zone Sandbox Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Stage: Interactive Real Screenshot */}
-        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
-          <div className="relative w-full aspect-[1920/918] bg-white rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-            {!imgError ? (
-              <img
-                src="./assets/aistudio/image_01062c69.png"
-                alt="Capture d'écran complète de l'interface Google Docs en français"
-                className="w-full h-full object-contain select-none"
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-slate-500 gap-2">
-                <MousePointerClick className="w-8 h-8 text-slate-400" />
-                <p className="text-sm font-medium text-slate-700">
-                  Capture de l’interface Google Docs
-                </p>
-              </div>
-            )}
+        {/* Left Stage: Interactive Real Screenshot with gentle zoom */}
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              {isZoomed
+                ? `Zoom doux sur : ${activeZone.title}`
+                : 'Vue d’ensemble complète'}
+            </span>
+            <div
+              role="group"
+              aria-label="Contrôle du zoom"
+              className="inline-flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg"
+            >
+              <button
+                type="button"
+                onClick={() => setIsZoomed(true)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  isZoomed
+                    ? 'bg-white dark:bg-slate-900 text-[#1A73E8] dark:text-blue-400 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+                <span>Zoom zone</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsZoomed(false)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  !isZoomed
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Vue entière</span>
+              </button>
+            </div>
+          </div>
 
-            {SCREEN_ZONES.map((zone) => {
-              const active = zone.id === activeZone.id;
-              const done = completedZones.includes(zone.id);
-              return (
-                <button
-                  key={zone.id}
-                  type="button"
-                  onClick={() => setSelectedId(zone.id)}
-                  aria-label={`Zone ${zone.number} : ${zone.title}`}
-                  style={{
-                    left: zone.box.left,
-                    top: zone.box.top,
-                    width: zone.box.width,
-                    height: zone.box.height,
-                  }}
-                  className={`absolute rounded-lg transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A73E8] ${
-                    active
-                      ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/15 z-20'
-                      : 'ring-1 ring-slate-900/20 bg-slate-900/5 hover:bg-[#1A73E8]/10 hover:ring-[#1A73E8]/70 z-10'
-                  }`}
-                >
-                  <span
-                    className={`absolute -top-2.5 -left-2.5 w-6 h-6 rounded-md text-xs font-mono font-semibold flex items-center justify-center shadow-sm tabular-nums ${
+          <div className="relative w-full aspect-[1920/918] bg-white rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <div
+              className="relative w-full h-full transition-transform duration-300 ease-out will-change-transform"
+              style={{
+                transformOrigin: `${ox}% ${oy}%`,
+                transform: isZoomed ? `scale(${scale})` : 'scale(1)',
+              }}
+            >
+              {!imgError ? (
+                <img
+                  src="./assets/aistudio/image_01062c69.png"
+                  alt="Capture d'écran complète de l'interface Google Docs en français"
+                  className="w-full h-full object-contain select-none"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-slate-500 gap-2">
+                  <MousePointerClick className="w-8 h-8 text-slate-400" />
+                  <p className="text-sm font-medium text-slate-700">
+                    Capture de l’interface Google Docs
+                  </p>
+                </div>
+              )}
+
+              {SCREEN_ZONES.map((zone) => {
+                const active = zone.id === activeZone.id;
+                const done = completedZones.includes(zone.id);
+                const nearTopEdge = parseFloat(zone.box.top) < 2;
+                const nearLeftEdge = parseFloat(zone.box.left) < 2;
+                return (
+                  <button
+                    key={zone.id}
+                    type="button"
+                    onClick={() => handleSelectZone(zone.id)}
+                    aria-label={`Zone ${zone.number} : ${zone.title}`}
+                    style={{
+                      left: zone.box.left,
+                      top: zone.box.top,
+                      width: zone.box.width,
+                      height: zone.box.height,
+                    }}
+                    className={`absolute rounded-lg transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A73E8] ${
                       active
-                        ? 'bg-[#1A73E8] text-white scale-110'
-                        : done
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-900 text-white'
+                        ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/12 shadow-sm z-20'
+                        : 'ring-1 ring-slate-900/20 bg-transparent hover:bg-[#1A73E8]/10 hover:ring-[#1A73E8]/70 z-10'
                     }`}
                   >
-                    {zone.number}
-                  </span>
-                </button>
-              );
-            })}
+                    <span
+                      className={`absolute ${
+                        nearTopEdge ? '-bottom-2.5' : '-top-2.5'
+                      } ${
+                        nearLeftEdge ? 'left-1' : '-left-2.5'
+                      } w-6 h-6 rounded-md text-xs font-mono font-semibold flex items-center justify-center shadow-sm tabular-nums transition-transform duration-200 ${
+                        active
+                          ? 'bg-[#1A73E8] text-white scale-110'
+                          : done
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-slate-900 text-white'
+                      }`}
+                    >
+                      {zone.number}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

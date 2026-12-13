@@ -6,7 +6,9 @@ import {
   FolderOpen,
   GraduationCap,
   Keyboard,
+  Maximize2,
   Star,
+  ZoomIn,
 } from 'lucide-react';
 import { MENU_SECTIONS, MenuItemDoc, MenuSection } from '../data/googleDocsContent';
 
@@ -28,11 +30,20 @@ export function MenuExplorer({
   const [selectedItemId, setSelectedItemId] = useState<string>(
     activeMenu.items[0].id
   );
+  const [isZoomed, setIsZoomed] = useState<boolean>(true);
   const [imgError, setImgError] = useState(false);
 
   const selectedItem: MenuItemDoc =
     activeMenu.items.find((it) => it.id === selectedItemId) ??
     activeMenu.items[0];
+
+  const rowCenterY =
+    parseFloat(selectedItem.band.top) + parseFloat(selectedItem.band.height) / 2;
+  const menuScale = 1.09;
+  const clampedOriginY = Math.max(
+    0,
+    Math.min(100, (rowCenterY - 50 / menuScale) / (1 - 1 / menuScale))
+  );
 
   const handleSelectMenu = (menuId: MenuSection['id']) => {
     setActiveMenuId(menuId);
@@ -58,7 +69,7 @@ export function MenuExplorer({
             Explorer les 6 menus de Google Docs
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Choisis un menu, puis clique sur une ligne de la capture pour voir son utilité.
+            Choisis un menu, puis clique sur une ligne de la capture pour zoomer doucement dessus et voir son rôle.
           </p>
         </div>
 
@@ -99,62 +110,98 @@ export function MenuExplorer({
 
       {/* Main 2-Zone Sandbox */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Real Dropdown Screenshot with pixel-aligned interactive rows */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col items-center">
-          <div className="w-full flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
-            <span>Menu « {activeMenu.name} »</span>
-            <span>Clique sur une ligne</span>
+        {/* Left: Real Dropdown Screenshot with smooth zoom on selected line */}
+        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col items-center gap-3">
+          <div className="w-full flex items-center justify-between gap-2">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Menu « {activeMenu.name} »
+            </span>
+            <div
+              role="group"
+              aria-label="Zoom sur le menu"
+              className="inline-flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg"
+            >
+              <button
+                type="button"
+                onClick={() => setIsZoomed(true)}
+                className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  isZoomed
+                    ? 'bg-white dark:bg-slate-900 text-[#1A73E8] dark:text-blue-400 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <ZoomIn className="w-3 h-3" />
+                <span>Zoom</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsZoomed(false)}
+                className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  !isZoomed
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Maximize2 className="w-3 h-3" />
+                <span>Entier</span>
+              </button>
+            </div>
           </div>
 
-          <div
-            className="relative w-full max-w-[340px] bg-white rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden"
-            style={{ aspectRatio: activeMenu.aspectRatio }}
-          >
-            {!imgError ? (
-              <img
-                src={activeMenu.imageSrc}
-                alt={`Capture du menu ${activeMenu.name} dans Google Docs`}
-                className="w-full h-full object-fill select-none"
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 gap-2">
-                <FolderOpen className="w-7 h-7 text-slate-400" />
-                <p className="text-sm font-medium text-slate-700">
-                  Menu {activeMenu.name}
-                </p>
-              </div>
-            )}
-
-            {activeMenu.items.map((item) => {
-              const isSelected = item.id === selectedItem.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectItem(item.id)}
-                  aria-label={`${activeMenu.name} : ${item.label}`}
-                  style={{
-                    top: item.band.top,
-                    height: item.band.height,
-                    left: activeMenu.rowLeft,
-                    right: activeMenu.rowRight,
-                  }}
-                  className={`absolute rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A73E8] ${
-                    isSelected
-                      ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/15'
-                      : 'hover:bg-[#1A73E8]/10 hover:ring-1 hover:ring-[#1A73E8]/50'
-                  }`}
+          <div className="relative w-full max-w-[356px] p-2.5 bg-white rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div
+              className="relative w-full transition-transform duration-300 ease-out will-change-transform"
+              style={{
+                aspectRatio: activeMenu.aspectRatio,
+                transformOrigin: `50% ${clampedOriginY}%`,
+                transform: isZoomed ? `scale(${menuScale})` : 'scale(1)',
+              }}
+            >
+              {!imgError ? (
+                <img
+                  src={activeMenu.imageSrc}
+                  alt={`Capture du menu ${activeMenu.name} dans Google Docs`}
+                  className="w-full h-full object-fill select-none"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
                 />
-              );
-            })}
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 gap-2">
+                  <FolderOpen className="w-7 h-7 text-slate-400" />
+                  <p className="text-sm font-medium text-slate-700">
+                    Menu {activeMenu.name}
+                  </p>
+                </div>
+              )}
+
+              {activeMenu.items.map((item) => {
+                const isSelected = item.id === selectedItem.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectItem(item.id)}
+                    aria-label={`${activeMenu.name} : ${item.label}`}
+                    style={{
+                      top: item.band.top,
+                      height: item.band.height,
+                      left: activeMenu.rowLeft,
+                      right: activeMenu.rowRight,
+                    }}
+                    className={`absolute rounded-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A73E8] ${
+                      isSelected
+                        ? 'ring-2 ring-[#1A73E8] bg-[#1A73E8]/15 scale-[1.03] shadow-sm z-20'
+                        : 'hover:bg-[#1A73E8]/10 hover:ring-1 hover:ring-[#1A73E8]/50 z-10'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Right: Digest Explanation + Essential Commands */}
+        {/* Right: Digest Explanation + All Commands */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Selected Command Deep-Dive Card First (above the fold!) */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-0.5">
@@ -201,7 +248,6 @@ export function MenuExplorer({
             </div>
           </div>
 
-          {/* Digest Command Chips */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
