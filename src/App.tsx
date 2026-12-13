@@ -5,7 +5,7 @@ import { MenuExplorer } from './components/MenuExplorer';
 import { ToolbarExplorer } from './components/ToolbarExplorer';
 import { SandboxAndQuiz } from './components/SandboxAndQuiz';
 import {
-  CM2_QUIZ,
+  QUIZ_QUESTIONS,
   MENU_SECTIONS,
   SCREEN_ZONES,
   TOOLBAR_ITEMS,
@@ -22,7 +22,7 @@ interface ProgressState {
   quizBestScore: number | null;
 }
 
-const STORAGE_KEY = 'atelier_google_docs_cm2_v1';
+const STORAGE_KEY = 'atelier_google_docs_progress_v1';
 const THEME_KEY = 'atelier_google_docs_theme_v1';
 
 const DEFAULT_PROGRESS: ProgressState = {
@@ -178,7 +178,7 @@ export default function App() {
               onClick={() => setActiveSection('practice')}
               className="px-4 py-1.5 text-xs md:text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1557B0] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Défi CM2
+              Quiz pratique
             </button>
           </div>
         </div>
@@ -214,11 +214,9 @@ export default function App() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="space-y-0.5">
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 text-balance">
-              Guide Google Docs pour les CM2
+              Guide interactif Google Docs
             </h1>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              <span>Cycle 3</span>
-              <span aria-hidden="true">·</span>
               <span>Écran {progress.completedZones.length}/{SCREEN_ZONES.length}</span>
               <span aria-hidden="true">·</span>
               <span>Menus {progress.exploredMenus.length}/{MENU_SECTIONS.length}</span>
@@ -226,7 +224,7 @@ export default function App() {
               <span>Outils {progress.exploredTools.length}/{TOOLBAR_ITEMS.length}</span>
               <span aria-hidden="true">·</span>
               <span>
-                Quiz {progress.quizBestScore !== null ? `${progress.quizBestScore}/${CM2_QUIZ.length}` : 'à faire'}
+                Quiz {progress.quizBestScore !== null ? `${progress.quizBestScore}/${QUIZ_QUESTIONS.length}` : 'à faire'}
               </span>
             </div>
           </div>
@@ -333,7 +331,7 @@ export default function App() {
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-8">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            Atelier Google Docs CM2 · Support pédagogique Cycle 3 pour les écoles primaires en France.
+            Atelier Google Docs · Guide interactif pour découvrir l'interface et ses outils.
           </p>
           <button
             type="button"

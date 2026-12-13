@@ -1,6 +1,6 @@
 {
-  "name": "Atelier Google Docs CM2",
-  "description": "Guide interactif pour les élèves de CM2 en France : comprendre l'écran, les menus et la barre d'outils de Google Docs avec exercices pratiques et quiz.",
+  "name": "Atelier Google Docs",
+  "description": "Guide interactif pour apprendre à utiliser Google Docs : comprendre l'écran, tous les menus et la barre d'outils avec exercices pratiques et quiz.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

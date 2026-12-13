@@ -16,7 +16,7 @@ import {
   Undo2,
   XCircle,
 } from 'lucide-react';
-import { CM2_QUIZ } from '../data/googleDocsContent';
+import { QUIZ_QUESTIONS } from '../data/googleDocsContent';
 
 interface SandboxAndQuizProps {
   quizBestScore: number | null;
@@ -123,12 +123,12 @@ export function SandboxAndQuiz({
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [answers, setAnswers] = useState<(number | null)[]>(
-    Array(CM2_QUIZ.length).fill(null)
+    Array(QUIZ_QUESTIONS.length).fill(null)
   );
   const [quizFinished, setQuizFinished] = useState(false);
   const [studentName, setStudentName] = useState('');
 
-  const currentQuestion = CM2_QUIZ[currentQIndex];
+  const currentQuestion = QUIZ_QUESTIONS[currentQIndex];
   const isAnswered = selectedChoice !== null;
   const isCorrect = selectedChoice === currentQuestion.correctIndex;
 
@@ -143,13 +143,13 @@ export function SandboxAndQuiz({
   };
 
   const handleNextQuestion = () => {
-    if (currentQIndex < CM2_QUIZ.length - 1) {
+    if (currentQIndex < QUIZ_QUESTIONS.length - 1) {
       const nextIdx = currentQIndex + 1;
       setCurrentQIndex(nextIdx);
       setSelectedChoice(answers[nextIdx]);
     } else {
       const finalScore = answers.reduce<number>((acc, ans, idx) => {
-        return acc + (ans === CM2_QUIZ[idx].correctIndex ? 1 : 0);
+        return acc + (ans === QUIZ_QUESTIONS[idx].correctIndex ? 1 : 0);
       }, 0);
       onSaveQuizScore(finalScore);
       setQuizFinished(true);
@@ -159,12 +159,12 @@ export function SandboxAndQuiz({
   const handleRestartQuiz = () => {
     setCurrentQIndex(0);
     setSelectedChoice(null);
-    setAnswers(Array(CM2_QUIZ.length).fill(null));
+    setAnswers(Array(QUIZ_QUESTIONS.length).fill(null));
     setQuizFinished(false);
   };
 
   const finalScore = answers.reduce<number>((acc, ans, idx) => {
-    return acc + (ans === CM2_QUIZ[idx].correctIndex ? 1 : 0);
+    return acc + (ans === QUIZ_QUESTIONS[idx].correctIndex ? 1 : 0);
   }, 0);
 
   return (
@@ -175,7 +175,7 @@ export function SandboxAndQuiz({
             id="practice-title"
             className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 text-balance"
           >
-            Atelier d’écriture et Défi CM2
+            Atelier d’écriture et Quiz
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Entraîne-toi sur la mini-feuille, puis passe le quiz de 10 questions.
@@ -212,7 +212,7 @@ export function SandboxAndQuiz({
                 : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            Grand Quiz CM2 ({CM2_QUIZ.length})
+            Grand Quiz ({QUIZ_QUESTIONS.length})
           </button>
         </div>
       </div>
@@ -599,11 +599,11 @@ export function SandboxAndQuiz({
             </div>
           </div>
 
-          {/* Right: 4 Guided CM2 Missions */}
+          {/* Right: 4 Guided Missions */}
           <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                Tes 4 missions CM2
+                Tes 4 missions pratiques
               </h3>
               <span className="text-xs font-mono font-semibold text-[#1A73E8] dark:text-blue-400 tabular-nums">
                 {completedMissions} / 4
@@ -678,7 +678,7 @@ export function SandboxAndQuiz({
                   onClick={() => setSubTab('quiz')}
                   className="w-full px-4 py-2 text-xs md:text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1557B0] rounded-xl transition-colors cursor-pointer"
                 >
-                  Lancer le Grand Quiz CM2
+                  Lancer le Grand Quiz
                 </button>
               </div>
             )}
@@ -693,14 +693,14 @@ export function SandboxAndQuiz({
 
           <div className="space-y-2">
             <p className="text-xs font-medium text-[#1A73E8] dark:text-blue-400">
-              Bilan du Grand Quiz CM2
+              Bilan du Grand Quiz
             </p>
             <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-              Ton score : {finalScore} / {CM2_QUIZ.length}
+              Ton score : {finalScore} / {QUIZ_QUESTIONS.length}
             </h3>
             <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
               {finalScore >= 8
-                ? 'Félicitations ! Tu connais déjà Google Docs comme un vrai expert de CM2.'
+                ? 'Félicitations ! Tu maîtrises déjà Google Docs comme un vrai expert.'
                 : finalScore >= 5
                 ? 'Bien joué ! N’hésite pas à revoir les menus pour viser le 10/10.'
                 : 'C’est un bon début ! Revois les 8 zones et les 6 menus puis retente ta chance.'}
@@ -709,7 +709,7 @@ export function SandboxAndQuiz({
 
           <div className="bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-lg mx-auto space-y-4">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Diplôme d’atelier numérique · Cycle 3 (CM2)
+              Attestation d’atelier numérique · Google Docs
             </p>
             <div className="space-y-2">
               <label
@@ -730,10 +730,10 @@ export function SandboxAndQuiz({
             <p className="text-lg font-display font-bold text-slate-900 dark:text-slate-100">
               {studentName.trim()
                 ? `Décerné à ${studentName.trim()}`
-                : 'Décerné à un(e) élève de CM2'}
+                : 'Décerné pour la réussite du parcours'}
             </p>
             <p className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
-              Score obtenu : <strong>{finalScore} / {CM2_QUIZ.length}</strong> bonnes réponses.
+              Score obtenu : <strong>{finalScore} / {QUIZ_QUESTIONS.length}</strong> bonnes réponses.
             </p>
           </div>
 
@@ -760,11 +760,11 @@ export function SandboxAndQuiz({
           <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 md:p-6 space-y-4">
             <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               <span>
-                Question <strong className="text-slate-900 dark:text-slate-100">{currentQIndex + 1}</strong> / {CM2_QUIZ.length}
+                Question <strong className="text-slate-900 dark:text-slate-100">{currentQIndex + 1}</strong> / {QUIZ_QUESTIONS.length}
               </span>
               {quizBestScore !== null && (
                 <span>
-                  Record : <strong className="text-slate-900 dark:text-slate-100">{quizBestScore}/{CM2_QUIZ.length}</strong>
+                  Record : <strong className="text-slate-900 dark:text-slate-100">{quizBestScore}/{QUIZ_QUESTIONS.length}</strong>
                 </span>
               )}
             </div>
@@ -773,7 +773,7 @@ export function SandboxAndQuiz({
               <div
                 className="h-full bg-[#1A73E8] transition-all duration-200"
                 style={{
-                  width: `${((currentQIndex + 1) / CM2_QUIZ.length) * 100}%`,
+                  width: `${((currentQIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`,
                 }}
               />
             </div>
@@ -840,7 +840,7 @@ export function SandboxAndQuiz({
                     onClick={handleNextQuestion}
                     className="px-4 py-2 text-sm font-semibold text-white bg-[#1A73E8] hover:bg-[#1557B0] rounded-xl transition-colors cursor-pointer"
                   >
-                    {currentQIndex === CM2_QUIZ.length - 1
+                    {currentQIndex === QUIZ_QUESTIONS.length - 1
                       ? 'Voir mon diplôme'
                       : 'Question suivante'}
                   </button>

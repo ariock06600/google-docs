@@ -189,10 +189,10 @@ export function ScreenExplorer({
             <div className="bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
                 <GraduationCap className="w-4 h-4 text-[#1A73E8] dark:text-blue-400 shrink-0" />
-                <span>Exemple en CM2</span>
+                <span>Exemple concret</span>
               </div>
               <p className="text-xs md:text-sm text-slate-700 dark:text-slate-300">
-                {activeZone.schoolExample}
+                {activeZone.example}
               </p>
             </div>
 

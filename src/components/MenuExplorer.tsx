@@ -193,10 +193,10 @@ export function MenuExplorer({
             <div className="bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
                 <GraduationCap className="w-4 h-4 text-[#1A73E8] dark:text-blue-400 shrink-0" />
-                <span>Exemple en CM2</span>
+                <span>Exemple concret</span>
               </div>
               <p className="text-xs md:text-sm text-slate-700 dark:text-slate-300">
-                {selectedItem.schoolExample}
+                {selectedItem.example}
               </p>
             </div>
           </div>
@@ -205,7 +205,7 @@ export function MenuExplorer({
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                Menu {activeMenu.name} — à retenir
+                Menu {activeMenu.name} — toutes les commandes ({activeMenu.items.length})
               </h4>
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 {activeMenu.tagline}
@@ -229,7 +229,7 @@ export function MenuExplorer({
                         : 'bg-[#F8FAFC] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                     }`}
                   >
-                    {item.essentialCm2 && (
+                    {item.essential && (
                       <Star
                         className={`w-3 h-3 shrink-0 ${
                           active
@@ -246,7 +246,7 @@ export function MenuExplorer({
 
             <div className="pt-2 flex items-center justify-between gap-2">
               <span className="text-xs text-slate-500 dark:text-slate-400">
-                ★ = commandes les plus utiles en classe
+                ★ = commandes les plus utilisées
               </span>
               <button
                 type="button"
