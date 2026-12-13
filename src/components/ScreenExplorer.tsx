@@ -106,7 +106,7 @@ export function ScreenExplorer({
           <div className="relative w-full aspect-[1920/918] bg-white rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
             {!imgError ? (
               <img
-                src="/assets/aistudio/image_01062c69.png"
+                src="./assets/aistudio/image_01062c69.png"
                 alt="Capture d'écran complète de l'interface Google Docs en français"
                 className="w-full h-full object-contain select-none"
                 referrerPolicy="no-referrer"

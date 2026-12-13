@@ -197,7 +197,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Créer, copier, télécharger ou imprimer',
     intro:
       'Le menu Fichier gère tout ce qui concerne le document entier : faire une copie, le télécharger en PDF ou l’imprimer.',
-    imageSrc: '/assets/aistudio/image_52fadd10.png',
+    imageSrc: './assets/aistudio/image_52fadd10.png',
     aspectRatio: '345 / 644',
     rowLeft: '7.5%',
     rowRight: '2.5%',
@@ -279,7 +279,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Annuler, copier-coller et chercher un mot',
     intro:
       'Le menu Édition contient les commandes magiques pour réparer une erreur, copier du texte ou remplacer un mot partout.',
-    imageSrc: '/assets/aistudio/image_066ffd96.png',
+    imageSrc: './assets/aistudio/image_066ffd96.png',
     aspectRatio: '364 / 440',
     rowLeft: '2.5%',
     rowRight: '7.5%',
@@ -362,7 +362,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Régler ce que tu vois autour de ta feuille',
     intro:
       'Le menu Affichage ne modifie pas tes phrases : il montre ou cache la règle, les onglets ou le plein écran.',
-    imageSrc: '/assets/aistudio/image_0e195b29.png',
+    imageSrc: './assets/aistudio/image_0e195b29.png',
     aspectRatio: '562 / 376',
     rowLeft: '1.5%',
     rowRight: '8.0%',
@@ -420,7 +420,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Ajouter images, tableaux, liens et sauts de page',
     intro:
       'Dès que tu veux ajouter un élément visuel (photo, tableau, schéma, saut de page), ouvre le menu Insertion !',
-    imageSrc: '/assets/aistudio/image_73701ab0.png',
+    imageSrc: './assets/aistudio/image_73701ab0.png',
     aspectRatio: '433 / 693',
     rowLeft: '6.0%',
     rowRight: '20.5%',
@@ -494,7 +494,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Embellir le texte, les listes et les pages',
     intro:
       'Le menu Format sert à soigner la présentation : styles de titres, alignements, colonnes, puces et numéros de page.',
-    imageSrc: '/assets/aistudio/image_d4aea1e9.png',
+    imageSrc: './assets/aistudio/image_d4aea1e9.png',
     aspectRatio: '384 / 588',
     rowLeft: '2.0%',
     rowRight: '9.5%',
@@ -573,7 +573,7 @@ export const MENU_SECTIONS: MenuSection[] = [
     tagline: 'Orthographe, nombre de mots et saisie vocale',
     intro:
       'Le menu Outils te donne des assistants malins : correcteur d’orthographe, compteur de mots, dictionnaire et dictée vocale.',
-    imageSrc: '/assets/aistudio/image_0b21781b.png',
+    imageSrc: './assets/aistudio/image_0b21781b.png',
     aspectRatio: '520 / 589',
     rowLeft: '4.5%',
     rowRight: '8.5%',
@@ -933,7 +933,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 0,
     explanation: 'Bravo ! Renommer ton document tout de suite (par exemple « Exposé Volcans - CM2 ») évite d’avoir plein de fichiers appelés « Document sans titre ».',
     screenshotHint: "Vue générale de l'écran",
-    imageSrc: '/assets/aistudio/image_01062c69.png',
+    imageSrc: './assets/aistudio/image_01062c69.png',
   },
   {
     id: 'q2',
@@ -947,7 +947,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Exactement ! Pour pouvoir Copier (Ctrl+C) ou Couper (Ctrl+X), il faut d’abord sélectionner des mots avec ta souris.',
     screenshotHint: 'Menu Édition',
-    imageSrc: '/assets/aistudio/image_066ffd96.png',
+    imageSrc: './assets/aistudio/image_066ffd96.png',
   },
   {
     id: 'q3',
@@ -956,7 +956,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Oui ! Ctrl + Z (ou la flèche ↶ « Annuler » dans la barre d’outils et dans le menu Édition) annule ta dernière erreur.',
     screenshotHint: 'Menu Édition — Annuler',
-    imageSrc: '/assets/aistudio/image_066ffd96.png',
+    imageSrc: './assets/aistudio/image_066ffd96.png',
   },
   {
     id: 'q4',
@@ -970,7 +970,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Parfait ! « Fichier → Créer une copie » fabrique ton propre exemplaire modifiable dans ton Google Drive.',
     screenshotHint: 'Menu Fichier',
-    imageSrc: '/assets/aistudio/image_52fadd10.png',
+    imageSrc: './assets/aistudio/image_52fadd10.png',
   },
   {
     id: 'q5',
@@ -984,7 +984,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Bien vu ! B vient de l’anglais « Bold » (Gras). I met en Italique et U (Underline) souligne le texte.',
     screenshotHint: "La barre d'outils",
-    imageSrc: '/assets/aistudio/image_c05123b1.png',
+    imageSrc: './assets/aistudio/image_c05123b1.png',
   },
   {
     id: 'q6',
@@ -993,7 +993,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Bravo ! Tout ce qu’on ajoute sur la page (Image, Tableau, Dessin, Saut de page, Lien) se trouve dans le menu « Insertion ».',
     screenshotHint: 'Menu Insertion',
-    imageSrc: '/assets/aistudio/image_73701ab0.png',
+    imageSrc: './assets/aistudio/image_73701ab0.png',
   },
   {
     id: 'q7',
@@ -1007,7 +1007,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 0,
     explanation: 'Super ! Dans « Outils → Nombre de mots », Google Docs compte exactement le nombre de mots et de caractères pour toi.',
     screenshotHint: 'Menu Outils',
-    imageSrc: '/assets/aistudio/image_0b21781b.png',
+    imageSrc: './assets/aistudio/image_0b21781b.png',
   },
   {
     id: 'q8',
@@ -1021,7 +1021,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 0,
     explanation: 'Exact ! La liste numérotée (1≡) ajoute les numéros toute seule, alors que la liste à puces (•≡) met des petits points.',
     screenshotHint: "La barre d'outils",
-    imageSrc: '/assets/aistudio/image_c05123b1.png',
+    imageSrc: './assets/aistudio/image_c05123b1.png',
   },
   {
     id: 'q9',
@@ -1035,7 +1035,7 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 1,
     explanation: 'Très bien ! Quand on imprime un exposé de plusieurs feuilles, les numéros de page évitent de mélanger l’ordre des feuilles.',
     screenshotHint: 'Menu Format',
-    imageSrc: '/assets/aistudio/image_d4aea1e9.png',
+    imageSrc: './assets/aistudio/image_d4aea1e9.png',
   },
   {
     id: 'q10',
@@ -1049,6 +1049,6 @@ export const CM2_QUIZ: QuizQuestion[] = [
     correctIndex: 0,
     explanation: 'Bravo, champion(ne) ! Le menu « Affichage » sert à montrer ou cacher la règle, la mise en page et la barre des onglets.',
     screenshotHint: 'Menu Affichage',
-    imageSrc: '/assets/aistudio/image_0e195b29.png',
+    imageSrc: './assets/aistudio/image_0e195b29.png',
   },
 ];

@@ -137,7 +137,7 @@ export function ToolbarExplorer({
           <div className="relative min-w-[960px] w-full aspect-[1917/67] bg-white rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
             {!imgError ? (
               <img
-                src="/assets/aistudio/image_c05123b1.png"
+                src="./assets/aistudio/image_c05123b1.png"
                 alt="Capture en gros plan de la barre d'outils Google Docs"
                 className="w-full h-full object-fill select-none"
                 referrerPolicy="no-referrer"
